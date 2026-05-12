@@ -59,12 +59,3 @@ MindCare-AI/
     ├── css/style.css       ← Styling
     └── js/app.js           ← Frontend logic
 ```
-
-## 🌐 Deploy on Render
-1. Push code to GitHub
-2. Go to render.com → New → Web Service
-3. Connect your GitHub repo
-4. Build Command: `npm install`
-5. Start Command: `node backend/server.js`
-6. Add Environment Variables from `.env`
-7. Deploy!
