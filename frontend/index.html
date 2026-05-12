@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare AI — Mental Health Companion</title>
+    <meta name="description" content="Your compassionate AI companion for emotional support, mental wellness, and mindfulness guidance">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="aurora-bg">
+        <div class="aurora-orb aurora-orb-1"></div>
+        <div class="aurora-orb aurora-orb-2"></div>
+        <div class="aurora-orb aurora-orb-3"></div>
+        <div class="aurora-orb aurora-orb-4"></div>
+    </div>
+
+    <!-- Welcome Screen Template (reusable) -->
+    <template id="welcomeScreenTpl">
+        <div class="welcome-screen">
+            <div class="breathing-circle">
+                <div class="breathing-ring"></div>
+                <div class="breathing-text">Breathe</div>
+            </div>
+            <h2>Welcome to MindCare AI <span class="wave">💜</span></h2>
+            <p>Your safe space for emotional support and mental wellness.<br>Everything you share here stays private.</p>
+            <div class="welcome-chips">
+                <button class="welcome-chip" data-msg="I'm feeling really stressed and overwhelmed today">
+                    <i class="fas fa-cloud-rain"></i> Feeling overwhelmed
+                </button>
+                <button class="welcome-chip" data-msg="Can you teach me a breathing exercise for anxiety?">
+                    <i class="fas fa-wind"></i> Breathing exercise
+                </button>
+                <button class="welcome-chip" data-msg="I just need someone to talk to right now">
+                    <i class="fas fa-comments"></i> Need to talk
+                </button>
+                <button class="welcome-chip" data-msg="I've been having trouble sleeping lately">
+                    <i class="fas fa-moon"></i> Sleep issues
+                </button>
+                <button class="welcome-chip" data-msg="I want to start a gratitude journaling practice">
+                    <i class="fas fa-journal-whills"></i> Gratitude journal
+                </button>
+                <button class="welcome-chip" data-msg="I've been feeling lonely and disconnected">
+                    <i class="fas fa-heart-crack"></i> Feeling lonely
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fas fa-brain"></i><div class="logo-pulse"></div></div>
+                    <div class="logo-text"><h1>MindCare AI</h1><span>Your Wellness Companion</span></div>
+                </div>
+                <button class="new-chat-btn" id="newChatBtn" title="New Chat">
+                    <i class="fas fa-plus"></i><span>New Chat</span>
+                </button>
+            </div>
+            <div class="sidebar-conversations" id="conversationList"></div>
+            <div class="sidebar-footer">
+                <!-- Usage Limit Bar -->
+                <div class="limit-bar" id="limitBar">
+                    <div class="limit-bar-track"><div class="limit-bar-fill" id="limitFill"></div></div>
+                    <span class="limit-bar-text" id="limitText">5/5 messages (guest)</span>
+                </div>
+                <div class="mood-summary">
+                    <div class="mood-dot" id="globalMoodDot"></div>
+                    <span>Mood: <strong id="globalMoodText">Neutral</strong></span>
+                </div>
+                <!-- User Section -->
+                <div class="user-section" id="userSection">
+                    <div class="user-info">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">Guest</span>
+                    </div>
+                    <a href="/login.html" class="header-login-btn" id="headerLoginBtn" title="Login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    <button class="header-logout-btn" id="headerLogoutBtn" style="display:none" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <header class="chat-header">
+                <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar"><i class="fas fa-bars"></i></button>
+                <div class="chat-header-info">
+                    <h2 id="chatTitle">MindCare AI</h2>
+                    <div class="mood-indicator">
+                        <div class="mood-ring" id="moodRing"></div>
+                        <span id="moodLabel">How are you feeling?</span>
+                    </div>
+                </div>
+                <button class="delete-chat-btn" id="deleteChatBtn" title="Delete conversation" style="display:none">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </header>
+
+            <div class="messages-area" id="messagesArea">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="breathing-circle">
+                        <div class="breathing-ring"></div>
+                        <div class="breathing-text">Breathe</div>
+                    </div>
+                    <h2>Welcome to MindCare AI <span class="wave">💜</span></h2>
+                    <p>Your safe space for emotional support and mental wellness.<br>Everything you share here stays private.</p>
+                    <div class="welcome-chips">
+                        <button class="welcome-chip" data-msg="I'm feeling really stressed and overwhelmed today"><i class="fas fa-cloud-rain"></i> Feeling overwhelmed</button>
+                        <button class="welcome-chip" data-msg="Can you teach me a breathing exercise for anxiety?"><i class="fas fa-wind"></i> Breathing exercise</button>
+                        <button class="welcome-chip" data-msg="I just need someone to talk to right now"><i class="fas fa-comments"></i> Need to talk</button>
+                        <button class="welcome-chip" data-msg="I've been having trouble sleeping lately"><i class="fas fa-moon"></i> Sleep issues</button>
+                        <button class="welcome-chip" data-msg="I want to start a gratitude journaling practice"><i class="fas fa-journal-whills"></i> Gratitude journal</button>
+                        <button class="welcome-chip" data-msg="I've been feeling lonely and disconnected"><i class="fas fa-heart-crack"></i> Feeling lonely</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area" id="inputArea">
+                <div class="file-preview" id="filePreview">
+                    <div class="file-preview-info"><i class="fas fa-file" id="fileIcon"></i><span id="fileName">file.pdf</span></div>
+                    <button class="file-remove-btn" id="fileRemoveBtn"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="input-glow-wrapper">
+                    <div class="input-container">
+                        <button class="attach-btn" id="attachBtn" title="Attach image or PDF"><i class="fas fa-paperclip"></i></button>
+                        <input type="file" id="fileInput" accept="image/*,.pdf" style="display:none">
+                        <textarea id="messageInput" placeholder="Share what's on your mind..." rows="1"></textarea>
+                        <button class="send-btn" id="sendBtn" title="Send"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+                <p class="disclaimer">MindCare AI is not a substitute for professional mental health care.</p>
+            </div>
+        </main>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>
